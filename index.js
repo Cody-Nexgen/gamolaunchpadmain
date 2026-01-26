@@ -9,8 +9,22 @@ import express from "express";
 import basicAuth from "express-basic-auth";
 import mime from "mime";
 import fetch from "node-fetch";
+import ytSearch from "yt-search";
+import { exec } from "child_process";
+import { promisify } from "util";
 // import { setupMasqr } from "./Masqr.js";
 import config from "./config.js";
+import { createClient } from "@supabase/supabase-js";
+import bcrypt from "bcryptjs";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+const execAsync = promisify(exec);
 
 console.log(chalk.yellow("🚀 Starting server..."));
 
@@ -90,32 +104,106 @@ app.use(express.urlencoded({ extended: true }));
   setupMasqr(app);
 } */
 
-app.use(express.static(path.join(__dirname, "static")));
-app.use("/ca", cors({ origin: true }));
+app.use(express.static(path.join(__dirname, "public"), { index: false }));
+// Enable CORS for all routes (API + Proxy)
+app.use(cors({
+    origin: "*", // Allow all origins (GitHub Pages, etc)
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-bare-forward"]
+}));
+
+// ===============================
+// Music Player API Endpoints
+// ===============================
+
+// Search YouTube for music
+app.get("/api/music/search", async (req, res) => {
+  try {
+    const query = req.query.q;
+    if (!query) {
+      return res.status(400).json({ error: "Query parameter 'q' is required" });
+    }
+    
+    const results = await ytSearch(query);
+    const videos = results.videos.slice(0, 15).map(video => ({
+      videoId: video.videoId,
+      title: video.title,
+      channel: video.author.name,
+      thumbnail: video.thumbnail,
+      duration: video.timestamp,
+      views: video.views
+    }));
+    
+    res.json(videos);
+  } catch (error) {
+    console.error("Music search error:", error);
+    res.status(500).json({ error: "Search failed" });
+  }
+});
+
+// Note: Audio streaming endpoint removed - now using YouTube IFrame Player API on frontend
+
+// ===============================
+// Access Code Verification
+// ===============================
+
+app.post("/api/verify-code", async (req, res) => {
+  const { code } = req.body;
+
+  if (!code) {
+    return res.status(400).json({ error: "Code is required" });
+  }
+
+  try {
+    // Check plaintext code in DB
+    // We ignore 'used' and 'expires_at' as codes are now permanent.
+    const { data: accessCode, error } = await supabase
+      .from("access_codes")
+      .select("*")
+      .eq("code_hash", code) // Plaintext match
+      .single();
+
+    if (error || !accessCode) {
+        return res.status(401).json({ error: "Invalid code" });
+    }
+
+    // Success
+    res.json({ success: true, message: "Access granted" });
+
+  } catch (err) {
+    console.error("Verification error:", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
 
 const routes = [
+  { path: "/", file: "shell.html" },       // Main entry - shell with iframe
+  { path: "/home", file: "index.html" },   // Home content (loaded in iframe)
   { path: "/b", file: "apps.html" },
   { path: "/a", file: "games.html" },
+  { path: "/games.html", file: "games.html" },
+  { path: "/apps.html", file: "apps.html" },
   { path: "/play.html", file: "games.html" },
   { path: "/c", file: "settings.html" },
+  { path: "/settings.html", file: "settings.html" },
   { path: "/d", file: "tabs.html" },
-  { path: "/", file: "index.html" },
+  { path: "/access", file: "access.html" },
 ];
 
 // biome-ignore lint: idk
 routes.forEach(route => {
   app.get(route.path, (_req, res) => {
-    res.sendFile(path.join(__dirname, "static", route.file));
+    res.sendFile(path.join(__dirname, "public", route.file));
   });
 });
 
 app.use((req, res, next) => {
-  res.status(404).sendFile(path.join(__dirname, "static", "404.html"));
+  res.status(404).sendFile(path.join(__dirname, "public", "404.html"));
 });
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).sendFile(path.join(__dirname, "static", "404.html"));
+  res.status(500).sendFile(path.join(__dirname, "public", "404.html"));
 });
 
 server.on("request", (req, res) => {

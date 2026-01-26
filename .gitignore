@@ -1,6 +1,19 @@
-node_modules
-.idea
-.DS_Store
-.hintrc
-.gitpod.yml 
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment Secrets
 .env
+.env.local
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Artifacts & Temp
+brain/
+width/
+.gemini/
+.agent/
