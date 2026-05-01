@@ -1,0 +1,32 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.gamo.launchpad
+productName: Gamo Launchpad
+compression: maximum
+files:
+  - filter:
+      - main.js
+      - server.js
+      - preload.cjs
+      - node_modules/**/*
+extraResources:
+  - from: ../public
+    to: public
+    filter:
+      - '**/*'
+  - from: ../.env
+    to: .env
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  deleteAppDataOnUninstall: false
+  shortcutName: Gamo Launchpad
+electronVersion: 34.5.8

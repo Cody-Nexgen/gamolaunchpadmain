@@ -1,0 +1,57 @@
+{
+  "name": "Gamo Browser",
+  "vendor": "Gamo Team",
+  "appId": "gamo",
+  "binaryName": "gamo",
+  "version": {
+    "product": "firefox",
+    "version": "147.0.4",
+    "candidate": "148.0",
+    "candidateBuild": 1
+  },
+  "buildOptions": {
+    "generateBranding": true
+  },
+  "addons": {},
+  "brands": {
+    "release": {
+      "backgroundColor": "#0f0f13",
+      "brandShorterName": "Gamo",
+      "brandShortName": "Gamo",
+      "brandFullName": "Gamo Browser",
+      "release": {
+        "displayVersion": "1.0.0",
+        "github": {
+          "repo": "gamo-team/gamo-browser"
+        },
+        "archives": {
+          "windows": "windows.mar",
+          "macos-aarch64": "macos-aarch64.mar",
+          "linux": "linux.mar",
+          "macos-x64": "macos-x64.mar",
+          "windows-arm64": "windows-arm64.mar",
+          "linux-aarch64": "linux-aarch64.mar"
+        }
+      }
+    },
+    "twilight": {
+      "backgroundColor": "#0f0f13",
+      "brandShorterName": "Gamo",
+      "brandShortName": "Gamo Dev",
+      "brandFullName": "Gamo Browser Dev",
+      "release": {
+        "displayVersion": "1.0.0-dev",
+        "github": {
+          "repo": "gamo-team/gamo-browser"
+        }
+      }
+    }
+  },
+  "license": {
+    "ignoredFiles": [
+      ".*\\.json"
+    ],
+    "licenseType": "MPL-2.0"
+  },
+  "updateHostname": "updates.gamo.app"
+}

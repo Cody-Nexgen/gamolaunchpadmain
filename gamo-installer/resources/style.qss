@@ -1,0 +1,157 @@
+/* Gamo Launchpad Installer - Dark Theme Stylesheet */
+
+/* Main window */
+QWidget {
+    background-color: #0a0a0f;
+    color: #ffffff;
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 14px;
+}
+
+/* Buttons */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+        stop:0 #8b5cf6, stop:1 #a855f7);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 48px;
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 200px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+        stop:0 #a78bfa, stop:1 #c084fc);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+        stop:0 #7c3aed, stop:1 #9333ea);
+}
+
+QPushButton:disabled {
+    background: #2a2a3a;
+    color: #666666;
+}
+
+/* Secondary button style */
+QPushButton#secondaryButton {
+    background: transparent;
+    border: 2px solid #8b5cf6;
+    color: #8b5cf6;
+}
+
+QPushButton#secondaryButton:hover {
+    background: rgba(139, 92, 246, 0.1);
+}
+
+/* Progress bar */
+QProgressBar {
+    background-color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    height: 16px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+        stop:0 #8b5cf6, stop:0.5 #a855f7, stop:1 #c084fc);
+    border-radius: 8px;
+}
+
+/* Labels */
+QLabel {
+    color: #ffffff;
+    background: transparent;
+}
+
+QLabel#titleLabel {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+QLabel#subtitleLabel {
+    font-size: 18px;
+    font-weight: 400;
+    color: #a0a0b0;
+}
+
+QLabel#statusLabel {
+    font-size: 14px;
+    color: #8b5cf6;
+}
+
+/* Scrollbar */
+QScrollBar:vertical {
+    background: #1a1a2e;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #8b5cf6;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::add-line:vertical, 
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+/* Checkbox */
+QCheckBox {
+    color: #ffffff;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #8b5cf6;
+    background: transparent;
+}
+
+QCheckBox::indicator:checked {
+    background: #8b5cf6;
+    image: url(resources/images/checkmark.png);
+}
+
+/* Line edit */
+QLineEdit {
+    background: #1a1a2e;
+    border: 2px solid #2a2a3a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+QLineEdit:focus {
+    border-color: #8b5cf6;
+}
+
+/* Frame */
+QFrame {
+    background: transparent;
+    border: none;
+}
+
+/* Group box */
+QGroupBox {
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+}
+
+QGroupBox::title {
+    color: #8b5cf6;
+    subcontrol-origin: margin;
+    left: 16px;
+}

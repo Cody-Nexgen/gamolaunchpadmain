@@ -1,0 +1,126 @@
+﻿
+> gamo-browser@1.0.0 build
+> surfer build
+
+00:00:00 Dynamic config 'brand not set, defaulting to 'unofficial'
+node.exe :  WARNING 
+Latest version of 
+Firefox (148.0) does 
+not match frozen 
+version (147.0.4). 
+Update Firefox with 
+the command |surfer 
+update|.
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: ( WARNING Late   
+ st...surfer update    
+|.:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+00:00:01 Applying mozconfig...
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Building config based on a dev mode
+00:00:01 Config for this `windows` build:
+00:00:01 	--with-app-name=gamo
+00:00:01 	--with-app-basename=Zen
+00:00:01 	--with-l10n-base="${topsrcdir}/browser/locales"
+00:00:01 	MOZ_APP_BASENAME=Zen
+00:00:01 	MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	--with-distribution-id=app.zen-browser
+00:00:01 	MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:00:01 	MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:00:01 	MOZ_INCLUDE_SOURCE_INFO=1
+00:00:01 	--enable-application=browser
+00:00:01 	--enable-unverified-updates
+00:00:01 	--enable-jxl
+00:00:01 	--with-unsigned-addon-scopes=app,system
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_SERVICES_HEALTHREPORT=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	--without-ccache
+00:00:01 	--disable-maintenance-service
+00:00:01 	--disable-bits-download
+00:00:01 	--disable-debug
+00:00:01 	--with-branding=browser/branding/unofficial
+00:00:01 	--enable-unverified-updates
+00:00:01 	--enable-update-channel=unofficial
+00:00:01 	ZEN_FIREFOX_VERSION=148.0
+00:00:01 	MOZ_APPUPDATE_HOST=updates.gamo.app
+00:00:01 Starting build...
+00:00:01 Building for "windows"...
+ WARNING If you get 
+any dependency errors, 
+try running |surfer 
+bootstrap|.
+00:00:57 W Clobber not needed.
+00:01:00 Using Python 3.12.10 from C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b\_virtualenvs\build\Scripts\python.exe
+00:01:00 Adding configure options from C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\mozconfig
+00:01:00   --with-app-name=gamo
+00:01:00   --with-app-basename=Zen
+00:01:00   --with-l10n-base=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/locales
+00:01:00   --with-distribution-id=app.zen-browser
+00:01:00   --enable-application=browser
+00:01:00   --with-ccache=sccache
+00:01:00   --enable-unverified-updates
+00:01:00   --enable-jxl
+00:01:00   --with-unsigned-addon-scopes=app,system
+00:01:00   MOZ_DATA_REPORTING=
+00:01:00   MOZ_TELEMETRY_REPORTING=
+00:01:00   --without-ccache
+00:01:00   --disable-maintenance-service
+00:01:00   --disable-bits-download
+00:01:00   --disable-debug
+00:01:00   --with-branding=browser/branding/unofficial
+00:01:00   --enable-unverified-updates
+00:01:00   --enable-update-channel=unofficial
+00:01:00   MOZ_APPUPDATE_HOST=updates.gamo.app
+00:01:00   MOZ_REQUIRE_SIGNING=
+00:01:00   MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:01:00   MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:01:00   MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:01:00   MOZ_APP_BASENAME=Zen
+00:01:00   MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:01:00   ZEN_FIREFOX_VERSION=148.0
+00:01:00   MOZ_INCLUDE_SOURCE_INFO=1
+00:01:00 checking for vcs source checkout... no
+00:01:00 checking for a shell... C:/mozilla-build/msys2/usr/bin/sh.exe
+00:01:00 checking for host system type... x86_64-pc-windows-msvc
+00:01:00 checking for target system type... x86_64-pc-windows-msvc
+00:01:00 checking whether cross compiling... no
+00:01:01 checking if configuration file confvars.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/confvars.sh
+00:01:01 checking if configuration file configure.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/branding/unofficial/configure.sh
+00:01:01 checking for Python 3... C:/Users/divij/.mozbuild/srcdirs/engine-1c1d5e3ec82b/_virtualenvs/build/Scripts/python.exe (3.12.10)
+00:01:01 checking for MozillaBuild directory... C:\mozilla-build\
+00:01:01 checking for MozillaBuild version... 4.2
+00:01:01 checking for ccache... not found
+00:01:01 checking for the target C compiler... not found
+00:01:01 DEBUG: _cc: Looking for clang-cl
+00:01:01 ERROR: Cannot find the target C compiler
+00:01:01 W Exception when writing resource usage file: [Errno 2] No such file or directory: 'C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/obj-x86_64-pc-windows-msvc\\.mozbuild\\profile_build_resources.json'
+00:01:01 Creating local state directory: C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b
+00:01:01 Creating the 'mach' site at C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b\_virtualenvs\mach
+00:01:01 Creating the 'build' site at C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b\_virtualenvs\build
+00:01:01  Config object not found by mach.
+00:01:01 *** Fix above errors and then restart with "./mach build"

@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg-color: #000000;
+  --accent: #8B5CF6;
+  --text: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+/* Container */
+.installer-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 60px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo-gamo { color: #fff; }
+.logo-browser { color: var(--accent); }
+
+/* Slideshow */
+.content-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slideshow {
+  width: 100%;
+  height: 200px;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.slide h2 {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  background: linear-gradient(to right, #fff, #ccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slide p {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin: 0;
+  max-width: 400px;
+}
+
+/* Controls */
+.controls {
+  margin-top: auto;
+}
+
+.install-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  text-align: center;
+}
+
+.install-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+.install-btn:active {
+  transform: scale(0.98);
+}
+
+.tos-text {
+  margin-top: 15px;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+}
+
+.tos-text a {
+  color: #888;
+  text-decoration: none;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.3s linear;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: #aaa;
+  display: flex;
+  justify-content: space-between;
+}

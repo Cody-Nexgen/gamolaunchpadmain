@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   iconElement.value = customIcon;
   nameElement.value = customName;
 
-  if (localStorage.getItem("ab") === "true") {
+  if (window.GamoBlank?.shouldUseBlankMode()) {
     document.getElementById("ab-settings-switch").checked = true;
   }
 });
@@ -163,15 +163,9 @@ function ResetCustomCloak() {
   localStorage.removeItem("CustomName");
   localStorage.removeItem("CustomIcon");
   localStorage.setItem("selectedOption", "Default");
-  // document.getElementById("icon").value = ""; 
-  // document.getElementById("name").value = "";
-  location.reload();
-}
-function ResetCustomCloak() {
-  localStorage.removeItem("CustomName");
-  localStorage.removeItem("CustomIcon");
   document.getElementById("icon").value = "";
   document.getElementById("name").value = "";
+  location.reload();
 }
 
 function redirectToMainDomain() {
@@ -375,14 +369,12 @@ function AB() {
 }
 
 function toggleAB() {
-  ab = localStorage.getItem("ab");
-  if (!ab) {
-    localStorage.setItem("ab", "true");
-  } else if (ab === "true") {
-    localStorage.setItem("ab", "false");
-  } else {
-    localStorage.setItem("ab", "true");
+  const enabled = !window.GamoBlank?.shouldUseBlankMode();
+  if (window.GamoBlank) {
+    window.GamoBlank.setBlankPreference(enabled);
+    return;
   }
+  localStorage.setItem("ab", enabled ? "true" : "false");
 }
 // Search Engine
 function EngineChange(dropdown) {

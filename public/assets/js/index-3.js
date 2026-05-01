@@ -1,6 +1,6 @@
 // index.js
 window.addEventListener("load", () => {
-  navigator.serviceWorker.register("../sw.js?v=2025-04-15", {
+  navigator.serviceWorker.register("/sw.js?v=2025-04-15", {
     scope: "/a/",
   });
 });
@@ -39,7 +39,11 @@ function processUrl(value, path) {
   if (!isUrl(url)) {
     url = searchUrl + url;
   } else if (!(url.startsWith("https://") || url.startsWith("http://"))) {
-    url = `https://${url}`;
+    let prefix = 'https://';
+    if (url.split('.').length === 2 && !url.startsWith('www.')) {
+        prefix += 'www.';
+    }
+    url = prefix + url;
   }
 
   sessionStorage.setItem("GoUrl", __uv$config.encodeUrl(url));

@@ -135,6 +135,10 @@
   <script src="./assets/mathematics/config.js"></script>
   
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js?v=2025-04-15', { scope: '/a/' });
+    }
+    
     let tabs = [];
     let activeTabId = null;
     
@@ -261,12 +265,16 @@
       if (!url.includes('.') || url.includes(' ')) {
         finalUrl = getEngineUrl() + encodeURIComponent(url);
       } else if (!url.startsWith('http')) {
-        finalUrl = 'https://' + url;
+        let prefix = 'https://';
+        if (url.split('.').length === 2 && !url.startsWith('www.')) {
+            prefix += 'www.';
+        }
+        finalUrl = prefix + url;
       }
       if (typeof __uv$config !== 'undefined') {
         return __uv$config.prefix + __uv$config.encodeUrl(finalUrl);
       }
-      return '/uv/service/' + encodeURIComponent(finalUrl);
+      return '/a/' + encodeURIComponent(finalUrl);
     }
     
     function navigate(inputUrl) {
@@ -282,7 +290,11 @@
         finalUrl = getEngineUrl() + encodeURIComponent(inputUrl);
         displayUrl = inputUrl; // Keep search term in URL bar
       } else if (!inputUrl.startsWith('http')) {
-        finalUrl = 'https://' + inputUrl;
+        let prefix = 'https://';
+        if (inputUrl.split('.').length === 2 && !inputUrl.startsWith('www.')) {
+            prefix += 'www.';
+        }
+        finalUrl = prefix + inputUrl;
         displayUrl = inputUrl;
       }
       
@@ -297,7 +309,28 @@
         document.getElementById('frame-container').appendChild(iframe);
       }
       
-      iframe.src = getProxyUrl(inputUrl);
+      // Ensure SW is registered and ACTIVATED before loading proxy content to avoid 404s
+      if (navigator.serviceWorker) {
+          navigator.serviceWorker.register('/sw.js?v=2025-04-15', { scope: '/a/' }).then((reg) => {
+              const worker = reg.active || reg.waiting || reg.installing;
+              if (!worker) {
+                  iframe.src = getProxyUrl(inputUrl);
+                  return;
+              }
+              if (worker.state === 'activated') {
+                  iframe.src = getProxyUrl(inputUrl);
+              } else {
+                  worker.addEventListener('statechange', () => {
+                      if (worker.state === 'activated') {
+                          iframe.src = getProxyUrl(inputUrl);
+                      }
+                  });
+              }
+          });
+      } else {
+          iframe.src = getProxyUrl(inputUrl);
+      }
+      
       document.getElementById('url-input').value = displayUrl;
       
       // Update tab display
@@ -338,6 +371,10 @@
     createTab();
   </script>
   
+  <script src="/backend.js"></script>
+  <script src="/assets/mathematics/bundle.js"></script>
+  <script src="/assets/mathematics/config.js"></script>
+  <script src="/assets/js/cloaking.js"></script>
   <script src="/assets/js/music-player.js"></script>
   <script src="/assets/js/m1.js"></script>
 </body>

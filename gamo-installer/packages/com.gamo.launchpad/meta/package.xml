@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>Gamo Launchpad</DisplayName>
+    <Description>Browse without limits. A modern web browser with built-in privacy features.</Description>
+    <Version>0.1.0</Version>
+    <ReleaseDate>2026-02-06</ReleaseDate>
+    <Name>com.gamo.launchpad</Name>
+    <Script>installscript.qs</Script>
+    <Default>true</Default>
+    <Essential>true</Essential>
+    <ForcedInstallation>true</ForcedInstallation>
+</Package>

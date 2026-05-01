@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>Gamo Launchpad</Name>
+    <Version>0.1.0</Version>
+    <Title>Gamo Launchpad Installer</Title>
+    <Publisher>Gamo</Publisher>
+    <StartMenuDir>Gamo Launchpad</StartMenuDir>
+    
+    <!-- Install to LocalAppData (NO ADMIN REQUIRED) -->
+    <!-- This is how Discord, VS Code, etc. work -->
+    <TargetDir>@LocalAppDataDir@/GamoLaunchpad</TargetDir>
+    
+    <!-- Modern window size -->
+    <WizardStyle>Modern</WizardStyle>
+    <WizardDefaultWidth>800</WizardDefaultWidth>
+    <WizardDefaultHeight>600</WizardDefaultHeight>
+    
+    <!-- Custom styling -->
+    <StyleSheet>resources/style.qss</StyleSheet>
+    
+    <!-- Branding -->
+    <Logo>resources/images/logo.png</Logo>
+    <Watermark>resources/images/background.png</Watermark>
+    
+    <!-- Allow non-admin installation -->
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    <AllowSpaceInPath>true</AllowSpaceInPath>
+    
+    <!-- Control script for custom UI -->
+    <ControlScript>packages/com.gamo.launchpad/meta/installscript.qs</ControlScript>
+    
+    <!-- Maintenance tool (Qt IFW handles uninstall registration automatically) -->
+    <MaintenanceToolName>GamoUninstall</MaintenanceToolName>
+</Installer>

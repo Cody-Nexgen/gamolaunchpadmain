@@ -6,16 +6,13 @@ import chalk from "chalk";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
-import basicAuth from "express-basic-auth";
 import mime from "mime";
 import fetch from "node-fetch";
 import ytSearch from "yt-search";
 import { exec } from "child_process";
 import { promisify } from "util";
 // import { setupMasqr } from "./Masqr.js";
-import config from "./config.js";
 import { createClient } from "@supabase/supabase-js";
-import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -25,6 +22,18 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 const execAsync = promisify(exec);
+
+process.on("uncaughtException", (err) => {
+  if (err.code === "ECONNRESET") {
+    console.log(chalk.yellow("ℹ️  Client disconnected abruptly (ECONNRESET/aborted)."));
+  } else {
+    console.error(chalk.red("🚨 Uncaught Exception:"), err);
+  }
+});
+
+process.on("unhandledRejection", (reason, promise) => {
+  console.error(chalk.red("🚨 Unhandled Rejection at:"), promise, "reason:", reason);
+});
 
 console.log(chalk.yellow("🚀 Starting server..."));
 
@@ -36,14 +45,12 @@ const PORT = process.env.PORT || 8080;
 const cache = new Map();
 const CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // Cache for 30 Days
 
-if (config.challenge !== false) {
-  console.log(chalk.green("🔒 Password protection is enabled! Listing logins below"));
-  // biome-ignore lint: idk
-  Object.entries(config.users).forEach(([username, password]) => {
-    console.log(chalk.blue(`Username: ${username}, Password: ${password}`));
-  });
-  app.use(basicAuth({ users: config.users, challenge: true }));
-}
+// Enable CORS for all routes (API + Proxy) - MOVED TO TOP
+app.use(cors({
+    origin: "*", // Allow all origins (GitHub Pages, etc)
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-bare-forward"]
+}));
 
 app.get("/e/*", async (req, res, next) => {
   try {
@@ -105,12 +112,8 @@ app.use(express.urlencoded({ extended: true }));
 } */
 
 app.use(express.static(path.join(__dirname, "public"), { index: false }));
-// Enable CORS for all routes (API + Proxy)
-app.use(cors({
-    origin: "*", // Allow all origins (GitHub Pages, etc)
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "x-bare-forward"]
-}));
+// CORS moved to top
+// app.use(cors(...));
 
 // ===============================
 // Music Player API Endpoints
@@ -137,43 +140,31 @@ app.get("/api/music/search", async (req, res) => {
     res.json(videos);
   } catch (error) {
     console.error("Music search error:", error);
-    res.status(500).json({ error: "Search failed" });
+    res.status(500).json({ error: "Search failed: " + error.message });
   }
 });
 
 // Note: Audio streaming endpoint removed - now using YouTube IFrame Player API on frontend
 
 // ===============================
-// Access Code Verification
+// App Settings API
 // ===============================
 
-app.post("/api/verify-code", async (req, res) => {
-  const { code } = req.body;
-
-  if (!code) {
-    return res.status(400).json({ error: "Code is required" });
-  }
-
+async function getAppSetting(key, defaultValue) {
   try {
-    // Check plaintext code in DB
-    // We ignore 'used' and 'expires_at' as codes are now permanent.
-    const { data: accessCode, error } = await supabase
-      .from("access_codes")
-      .select("*")
-      .eq("code_hash", code) // Plaintext match
-      .single();
-
-    if (error || !accessCode) {
-        return res.status(401).json({ error: "Invalid code" });
-    }
-
-    // Success
-    res.json({ success: true, message: "Access granted" });
-
+    const { data, error } = await supabase.from('app_settings').select('value').eq('key', key).single();
+    if (error || !data) return defaultValue;
+    return data.value;
   } catch (err) {
-    console.error("Verification error:", err);
-    res.status(500).json({ error: "Internal server error" });
+    return defaultValue;
   }
+}
+
+app.get("/api/settings", async (req, res) => {
+  const desktopVersion = await getAppSetting("desktop_version_hash", "1.0.0");
+  res.json({
+    desktop_version: desktopVersion
+  });
 });
 
 const routes = [
@@ -186,8 +177,7 @@ const routes = [
   { path: "/play.html", file: "games.html" },
   { path: "/c", file: "settings.html" },
   { path: "/settings.html", file: "settings.html" },
-  { path: "/d", file: "tabs.html" },
-  { path: "/access", file: "access.html" },
+  { path: "/d", file: "tabs.html" }
 ];
 
 // biome-ignore lint: idk
@@ -207,6 +197,19 @@ app.use((err, req, res, next) => {
 });
 
 server.on("request", (req, res) => {
+  // Add CORS headers for ALL requests (including bare server)
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, x-bare-protocol, x-bare-host, x-bare-path, x-bare-port, x-bare-headers, x-bare-forward-headers, x-bare-pass-headers, x-bare-pass-status, userKey");
+  res.setHeader("Access-Control-Expose-Headers", "x-bare-status, x-bare-status-text, x-bare-headers");
+
+  // Handle CORS preflight
+  if (req.method === "OPTIONS") {
+    res.writeHead(200, { "Content-Length": "0" });
+    res.end();
+    return;
+  }
+
   if (bareServer.shouldRoute(req)) {
     bareServer.routeRequest(req, res);
   } else {

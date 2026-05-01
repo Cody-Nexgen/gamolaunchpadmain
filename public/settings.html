@@ -164,13 +164,13 @@
         
         <div class="card">
           <div class="card-header"><i class="fa-solid fa-window-maximize"></i><h3>About:Blank Mode</h3></div>
-          <p>Open in an about:blank tab to hide from history.</p>
+          <p>Persist about:blank mode for launcher opens and popup-style actions.</p>
           <div class="card-row" style="justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:10px;">
-              <label class="toggle"><input type="checkbox" id="ab-settings-switch" disabled title="Temporarily disabled"><span class="toggle-track" style="opacity:0.5;cursor:not-allowed;"></span></label>
-              <span style="font-size:0.8rem;color:var(--muted);text-decoration:line-through;">Auto-redirect on load</span> <span style="font-size:0.75rem;color:var(--accent);">Coming Soon</span>
+              <label class="toggle"><input type="checkbox" id="ab-settings-switch"><span class="toggle-track"></span></label>
+              <span style="font-size:0.8rem;color:var(--muted);">Always reopen in about:blank</span>
             </div>
-            <button class="btn btn-primary" disabled style="opacity:0.5;cursor:not-allowed;"><i class="fa-solid fa-lock"></i> Temporarily Disabled</button>
+            <button class="btn btn-primary" onclick="openAboutBlank()"><i class="fa-solid fa-up-right-from-square"></i> Open Now</button>
           </div>
         </div>
         
@@ -267,6 +267,14 @@
           </div>
           <button class="btn btn-primary" onclick="savePanicKeyCustom()"><i class="fa-solid fa-save"></i> Save</button>
         </div>
+        
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-right-from-bracket"></i><h3>Session Management</h3></div>
+          <p>Clear local session data and restart the app shell.</p>
+          <div class="card-row">
+            <button class="btn btn-secondary" onclick="showLogoutModal()" style="color: #ef4444; border: 1px solid rgba(239,68,68,0.3);"><i class="fa-solid fa-power-off"></i> Reset Session</button>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="data">
@@ -317,6 +325,18 @@
     </div>
   </div>
 
+  <div class="modal" id="logout-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="hideLogoutModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="margin-bottom: 12px; font-size: 1.2rem;">Reset Session</h2>
+      <p style="color: var(--muted); margin-bottom: 24px; font-size: 0.9rem;">Clear local session data and return to the launcher?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" onclick="hideLogoutModal()">Cancel</button>
+        <button class="btn btn-primary" style="background: #ef4444;" onclick="executeLogout()">Reset</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
@@ -352,54 +372,59 @@
       if (e.target.id === 'credits-modal') hideCredits();
     });
     
+    // Logout Logic
+    function showLogoutModal() { document.getElementById('logout-modal').classList.add('open'); }
+    function hideLogoutModal() { document.getElementById('logout-modal').classList.remove('open'); }
+    document.getElementById('logout-modal').addEventListener('click', e => {
+      if (e.target.id === 'logout-modal') hideLogoutModal();
+    });
+    
+    function executeLogout() {
+      localStorage.removeItem('gamo_session');
+      localStorage.removeItem('gamo_open_in_blank');
+      localStorage.removeItem('ab');
+      sessionStorage.clear();
+      
+      document.cookie.split(";").forEach(function(c) { 
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+      });
+      
+      window.location.href = '/';
+    }
+    
     // About:Blank - opens REAL about:blank popup
     function openAboutBlank() {
-      const name = localStorage.getItem("name") || "My Drive - Google Drive";
-      const icon = localStorage.getItem("icon") || "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png";
-      
-      // Open actual about:blank
-      const popup = window.open("about:blank", "_blank");
+      const blankApi = window.GamoBlank || window.parent.GamoBlank || window.top.GamoBlank;
+      if (!blankApi) {
+        showToast("about:blank mode is unavailable on this page.", "error");
+        return;
+      }
+
+      const currentUrl = (() => {
+        try {
+          return window.top.location.href;
+        } catch {
+          return window.location.origin;
+        }
+      })();
+
+      const popup = blankApi.openInAboutBlank(currentUrl);
       if (!popup || popup.closed || typeof popup.closed === 'undefined') {
         showToast("Popup blocked! Allow popups for this site.", "error");
         return;
       }
-      
-      // Write HTML with dark background first (prevents flash)
-      popup.document.open();
-      popup.document.write(`<!DOCTYPE html>
-<html>
-<head>
-  <title>${name}</title>
-  <link rel="icon" href="${icon}">
-  <style>
-    * { margin: 0; padding: 0; }
-    body { 
-      background: #0a0a0a; 
-      height: 100vh; 
-      overflow: hidden;
-    }
-    iframe {
-      border: none;
-      width: 100vw;
-      height: 100vh;
-      position: fixed;
-      top: 0;
-      left: 0;
-    }
-  </style>
-</head>
-<body>
-  <iframe src="${window.location.origin}"></iframe>
-</body>
-</html>`);
-      popup.document.close();
-      
-      showToast("Opened in about:blank tab!");
+
+      showToast("Opened in about:blank tab.");
     }
     
     document.getElementById('ab-settings-switch').addEventListener('change', function(e) {
-      localStorage.setItem('ab', e.target.checked ? 'true' : 'false');
-      showToast(e.target.checked ? 'Auto-redirect enabled' : 'Auto-redirect disabled');
+      const blankApi = window.GamoBlank || window.parent.GamoBlank || window.top.GamoBlank;
+      if (blankApi) {
+        blankApi.setBlankPreference(e.target.checked);
+      } else {
+        localStorage.setItem('ab', e.target.checked ? 'true' : 'false');
+      }
+      showToast(e.target.checked ? 'Always-open about:blank enabled' : 'Always-open about:blank disabled');
     });
     
     function savePanicKeyCustom() {
@@ -424,7 +449,8 @@
       if (savedKeyRaw) document.getElementById('eventKeyInput').value = savedKeyRaw;
       const savedUrl = localStorage.getItem('pLink');
       if (savedUrl) document.getElementById('linkInput').value = savedUrl;
-      if (localStorage.getItem('ab') === 'true') document.getElementById('ab-settings-switch').checked = true;
+      const blankApi = window.GamoBlank || window.parent.GamoBlank || window.top.GamoBlank;
+      if (blankApi?.shouldUseBlankMode()) document.getElementById('ab-settings-switch').checked = true;
       
       // Default search engine is DuckDuckGo
       const savedEngine = localStorage.getItem('enginename') || 'DuckDuckGo';
@@ -438,6 +464,7 @@
     });
   </script>
   
+  <script src="/assets/js/cloaking.js"></script>
   <script src="/assets/js/nav.js"></script>
   <script>
     // Only load music player if NOT in shell (standalone mode)

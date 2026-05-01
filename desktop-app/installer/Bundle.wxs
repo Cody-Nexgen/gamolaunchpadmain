@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle Name="Gamo Launchpad Desktop" Version="1.0.0.0" Manufacturer="Gamo Team" UpgradeCode="PUT-GUID-HERE">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.HyperlinkSidebarLicense">
+      <bal:WixStandardBootstrapperApplication
+        LicenseUrl=""
+        LogoFile="logo.png"
+        ThemeFile="Theme.xml"
+        LocalizationFile="Theme.wxl"
+        SuppressOptionsUI="yes"
+      />
+    </BootstrapperApplicationRef>
+
+    <Chain>
+      <MsiPackage SourceFile="..\src-tauri\target\release\bundle\msi\gamo-launchpad_0.1.0_x64_en-US.msi" />
+    </Chain>
+  </Bundle>
+</Wix>

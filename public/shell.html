@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/assets/css/music-player.css?v=2" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="/backend.js"></script>
+  <script src="/version.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
@@ -104,6 +105,98 @@
       background: linear-gradient(135deg, #8B5CF6, #3B82F6);
       border-radius: 50%;
     }
+
+    .launch-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      z-index: 10001;
+    }
+
+    .launch-modal.open {
+      display: flex;
+    }
+
+    .launch-panel {
+      width: min(520px, 100%);
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(18, 18, 18, 0.96), rgba(10, 10, 10, 0.98));
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      color: #fff;
+    }
+
+    .launch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .launch-title {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .launch-copy {
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .launch-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .launch-btn.primary {
+      background: linear-gradient(135deg, #8B5CF6, #6366F1);
+      color: #fff;
+    }
+
+    .launch-btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .launch-note {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.58);
+    }
   </style>
 </head>
 <body>
@@ -123,6 +216,23 @@
   <!-- Music player container -->
   <div id="music-container"></div>
 
+  <div class="launch-modal" id="blank-launch-modal" aria-hidden="true">
+    <div class="launch-panel">
+      <div class="launch-badge"><i class="fa-solid fa-mask"></i> Launch Preference</div>
+      <h1 class="launch-title">Always open in about:blank?</h1>
+      <p class="launch-copy">
+        Gamo Launchpad can reopen itself inside an about:blank wrapper and keep popup-style launches in the same cloaked flow.
+      </p>
+      <div class="launch-actions">
+        <button class="launch-btn secondary" id="blank-open-normal">Open Normally</button>
+        <button class="launch-btn secondary" id="blank-open-once">Open Once</button>
+        <button class="launch-btn primary" id="blank-open-always">Always Open In about:blank</button>
+      </div>
+      <div class="launch-note" id="blank-launch-note"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/cloaking.js"></script>
   <script src="/assets/js/music-player.js?v=3"></script>
   <script>
     // Track current path for history
@@ -182,6 +292,8 @@
         // Set initial state
         history.replaceState({ path: '/home' }, '', '#/home');
       }
+
+      initializeBlankLaunchModal();
     });
     
     // Intercept navigation from iframe
@@ -234,6 +346,83 @@
         miniTitle.textContent = song.title;
       }
     }, 500);
+
+    function initializeBlankLaunchModal() {
+      if (!window.GamoBlank || window.GamoBlank.isInsideAboutBlankWrapper()) {
+        return;
+      }
+
+      const modal = document.getElementById('blank-launch-modal');
+      const note = document.getElementById('blank-launch-note');
+      const currentUrl = `${window.location.origin}${window.location.pathname}${window.location.hash}`;
+
+      const setNote = (message = '') => {
+        note.textContent = message;
+      };
+
+      const hideModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      };
+
+      const showModal = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      };
+
+      const launchBlank = (rememberPreference) => {
+        if (rememberPreference) {
+          window.GamoBlank.setBlankPreference(true);
+        }
+
+        const popup = window.GamoBlank.openInAboutBlank(currentUrl);
+
+        if (!popup) {
+          if (rememberPreference) {
+            window.GamoBlank.setBlankPreference(false);
+          }
+          window.GamoBlank.clearAutoLaunchAttempt();
+          setNote('Popup blocked. Allow popups for this site to use about:blank mode.');
+          showModal();
+          return false;
+        }
+
+        window.GamoBlank.markAutoLaunchAttempted();
+        hideModal();
+        return true;
+      };
+
+      document.getElementById('blank-open-normal').addEventListener('click', () => {
+        window.GamoBlank.setBlankPreference(false);
+        window.GamoBlank.clearAutoLaunchAttempt();
+        hideModal();
+      });
+
+      document.getElementById('blank-open-once').addEventListener('click', () => {
+        window.GamoBlank.clearAutoLaunchAttempt();
+        launchBlank(false);
+      });
+
+      document.getElementById('blank-open-always').addEventListener('click', () => {
+        window.GamoBlank.clearAutoLaunchAttempt();
+        launchBlank(true);
+      });
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          hideModal();
+        }
+      });
+
+      if (window.GamoBlank.shouldUseBlankMode() && !window.GamoBlank.hasAutoLaunchAttempted()) {
+        if (!launchBlank(false)) {
+          showModal();
+        }
+        return;
+      }
+
+      showModal();
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamo - Activate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        /* Left Side - Activation Form */
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 100%);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .form-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-section p {
+            color: #888;
+            margin-bottom: 2rem;
+        }
+        
+        .code-input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .code-input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.2rem;
+            font-family: 'Fira Code', monospace, 'Inter';
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .code-input:focus {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.1);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        .code-input::placeholder {
+            color: #444;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        
+        .activate-btn {
+            width: 100%;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .activate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+        
+        .activate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .error-msg.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* Right Side - Visual */
+        .right-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #1a0a2e 0%, #0a0a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(139, 92, 246, 0.4);
+            top: 10%;
+            right: 20%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(236, 72, 153, 0.3);
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(59, 130, 246, 0.3);
+            top: 50%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 20px;
+            padding: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        
+        .activate-btn.loading .spinner {
+            display: block;
+        }
+        
+        .activate-btn.loading .btn-text {
+            display: none;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        
+        .success-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            transform: scale(0);
+            animation: popIn 0.5s ease forwards;
+            animation-delay: 0.2s;
+        }
+        
+        .success-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.5s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .success-subtext {
+            color: #888;
+            margin-top: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 0.5s ease forwards;
+            animation-delay: 0.7s;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="left-panel">
+        <div class="logo">GAMO</div>
+        <div class="tagline">Your Gateway to Freedom</div>
+        
+        <div class="form-section">
+            <h2>Activate Your License</h2>
+            <p>Enter your access code to unlock Gamo Browser</p>
+            
+            <div class="code-input-wrapper">
+                <input type="text" 
+                       id="license-code" 
+                       class="code-input" 
+                       placeholder="XXXX-XXXX-XXXX-XXXX"
+                       maxlength="19"
+                       autocomplete="off"
+                       spellcheck="false">
+            </div>
+            
+            <button class="activate-btn" id="activate-btn">
+                <span class="btn-text"><i class="fa-solid fa-rocket"></i> Activate</span>
+                <div class="spinner"></div>
+            </button>
+            
+            <p class="error-msg" id="error-msg">Invalid access code. Please try again.</p>
+        </div>
+    </div>
+    
+    <div class="right-panel">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Browse Freely</h3>
+                <p>Access any website without restrictions</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-music"></i>
+                <h3>Built-in Music</h3>
+                <p>Listen to your favorites while you browse</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-gamepad"></i>
+                <h3>Games Library</h3>
+                <p>Hundreds of games at your fingertips</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="success-text">Access Granted</div>
+        <div class="success-subtext">Launching Gamo Browser...</div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script src="version.js"></script>
+    <script>
+        const BACKEND = (typeof self !== 'undefined' && self.GAMO_BACKEND) ? self.GAMO_BACKEND : 'https://gamo.focuznow.com';
+        
+        const codeInput = document.getElementById('license-code');
+        const activateBtn = document.getElementById('activate-btn');
+        const errorMsg = document.getElementById('error-msg');
+        
+        // Check if already licensed
+        const savedCode = localStorage.getItem('gamoLicenseCode');
+        if (savedCode) {
+            verifyCode(savedCode, true);
+        }
+        
+        // Auto-format code with dashes (XXXX-XXXX-XXXX-XXXX)
+        codeInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+            let formatted = '';
+            for (let i = 0; i < value.length && i < 16; i++) {
+                if (i > 0 && i % 4 === 0) formatted += '-';
+                formatted += value[i];
+            }
+            e.target.value = formatted;
+        });
+        
+        codeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                activateBtn.click();
+            }
+        });
+        
+        activateBtn.addEventListener('click', async () => {
+            // Keep dashes since that's how codes are stored in DB
+            const code = codeInput.value.trim().toUpperCase();
+            if (!code || code.replace(/-/g, '').length < 4) {
+                showError('Please enter a valid access code');
+                return;
+            }
+            
+            await verifyCode(code, false);
+        });
+        
+        async function verifyCode(code, isAutoCheck) {
+            if (!isAutoCheck) {
+                activateBtn.classList.add('loading');
+                activateBtn.disabled = true;
+                errorMsg.classList.remove('show');
+            }
+            
+            try {
+                const response = await fetch(`${BACKEND}/api/verify-code`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+                
+                const data = await response.json();
+                
+                if (data.valid) {
+                    // Save license and show success animation
+                    localStorage.setItem('gamoLicenseCode', code);
+                    showSuccess();
+                } else {
+                    if (isAutoCheck) {
+                        // Invalid saved code, clear it
+                        localStorage.removeItem('gamoLicenseCode');
+                    } else {
+                        showError(data.message || 'Invalid access code');
+                    }
+                }
+            } catch (err) {
+                console.error('Verification error:', err);
+                if (!isAutoCheck) {
+                    showError('Could not connect to server. Try again later.');
+                }
+            } finally {
+                if (!isAutoCheck) {
+                    activateBtn.classList.remove('loading');
+                    activateBtn.disabled = false;
+                }
+            }
+        }
+        
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.classList.add('show');
+            codeInput.focus();
+        }
+        
+        function showSuccess() {
+            const overlay = document.getElementById('success-overlay');
+            overlay.classList.add('show');
+            
+            // Redirect after animation completes
+            setTimeout(() => {
+                window.location.href = '/index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* dashboard.css - Desktop Specific Overrides */
+
+:root {
+  --bg-mica: rgba(20, 20, 20, 0.6); /* Fallback or overlay for Mica */
+  --card-bg: rgba(30, 30, 30, 0.5);
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 8px;
+}
+
+html, body {
+  background: rgba(10, 10, 10, 0.5) !important; /* Semi-transparent for Mica/Acrylic */
+  height: 100%;
+  overflow: hidden; /* No global scroll */
+  user-select: none; /* Disable text selection globally */
+  -webkit-user-select: none;
+  cursor: default; /* Desktop cursor behavior */
+}
+
+img, a {
+  -webkit-user-drag: none; /* Prevent dragging images/links to desktop */
+}
+
+/* Create a faux-background if Mica fails or just to tint it */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-mica);
+  backdrop-filter: blur(20px); /* Simulated vibrancy */
+  z-index: -1;
+  border-radius: var(--border-radius-lg);
+}
+
+/* Global rounded corners */
+* {
+  border-radius: var(--border-radius-sm); 
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Sidebar Specifics */
+.sidebar {
+  background: rgba(10, 10, 10, 0.3) !important; /* More transparent for desktop */
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: none !important; /* Let real blur shine through if possible */
+  top: 32px !important; /* Adjust for titlebar */
+  border-top-left-radius: 0;
+  border-bottom-left-radius: var(--border-radius-lg);
+}
+
+/* Header Adjustments */
+.header {
+  top: 50px !important;
+  border-radius: 100px !important; /* Keep pill shape */
+}
+
+/* Cards */
+.game-card, .app-card, .feature-visual-card {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--border-radius-md) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #fff;
+}

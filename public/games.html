@@ -486,6 +486,8 @@
     </main>
   </div>
 
+  <script src="/assets/mathematics/bundle.js"></script>
+  <script src="/assets/mathematics/config.js"></script>
   <script src="/assets/js/index-3.js"></script>
   <script>
     let allGames = [];
@@ -566,18 +568,26 @@
     
     function launchGame(link, isLocal) {
       if (!link) return;
+
+      function openLaunchTarget(targetUrl) {
+        const blankApi = window.GamoBlank || window.parent.GamoBlank || window.top.GamoBlank;
+        if (blankApi?.shouldUseBlankMode()) {
+          return blankApi.openInAboutBlank(targetUrl);
+        }
+        return window.open(targetUrl, '_blank');
+      }
       
       if (isLocal) {
         // Local games use the rx route
         sessionStorage.setItem('GoUrl', link);
-        window.open('/rx', '_blank');
+        openLaunchTarget('/rx');
       } else {
         // External games open in new tab via proxy
         if (typeof __uv$config !== 'undefined') {
           const proxiedUrl = __uv$config.prefix + __uv$config.encodeUrl(link);
-          window.open(proxiedUrl, '_blank');
+          openLaunchTarget(proxiedUrl);
         } else {
-          window.open(link, '_blank');
+          openLaunchTarget(link);
         }
       }
     }
@@ -610,11 +620,12 @@
     <div style="height:1px;background:rgba(255,255,255,0.08);margin:6px 0;"></div>
     <div class="context-item" onclick="window.location.href='/'" style="padding:10px 16px;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;"><i class="fa-solid fa-home" style="color:rgba(255,255,255,0.5);width:16px;"></i> Home</div>
     <div class="context-item" onclick="window.location.href='/apps.html'" style="padding:10px 16px;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;"><i class="fa-solid fa-layer-group" style="color:rgba(255,255,255,0.5);width:16px;"></i> Apps</div>
-    <div class="context-item" onclick="window.location.href='/settings.html'" style="padding:10px 16px;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;"><i class="fa-solid fa-gear" style="color:rgba(255,255,255,0.5);width:16px;"></i> Settings</div>
+  <div class="context-item" onclick="window.location.href='/settings.html'" style="padding:10px 16px;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;"><i class="fa-solid fa-gear" style="color:rgba(255,255,255,0.5);width:16px;"></i> Settings</div>
   </div>
   <style>.context-menu.visible{display:block !important;}.context-item:hover{background:rgba(139,92,246,0.15);}</style>
   
   <!-- Ads Removed -->
+  <script src="/assets/js/cloaking.js"></script>
   <script src="/assets/js/nav.js"></script>
   <script>
     // Only load music player if NOT in shell (standalone mode)

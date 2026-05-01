@@ -1,0 +1,271 @@
+/* Gamo Browser Theme - Opera GX / Zen Style */
+:root {
+  --bg-dark: #050505;
+  --bg-panel: rgba(20, 20, 20, 0.85);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --accent-primary: #8B5CF6; /* Electric Purple */
+  --accent-secondary: #A855F7;
+  --accent-glow: 0 0 15px rgba(139, 92, 246, 0.3);
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  
+  --sidebar-width: 48px;
+  --sidebar-expanded: 240px;
+  --tab-height: 38px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(18, 18, 18, 0.6);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(20px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-dark);
+  background-image: none !important; /* Prevent any JS from setting cover art as background */
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden; /* App shell */
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--bg-dark); /* Solid background for sidebar */
+  border-right: var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px; /* Space for titlebar drag region */
+  z-index: 100;
+  transition: width 0.3s ease;
+}
+
+.sidebar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.sidebar-icon:hover, .sidebar-icon.active {
+  color: #fff;
+  background: var(--bg-hover);
+  box-shadow: var(--accent-glow);
+}
+
+.sidebar-icon.active::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  background: var(--accent-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+/* WORKSPACES GROUP */
+.workspace-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TOP BAR (Address & Tabs) */
+.top-bar {
+  position: fixed;
+  left: var(--sidebar-width);
+  right: 0;
+  top: 0;
+  height: 80px; /* Tab strip + Address bar */
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a; /* Solid dark background */
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* TAB STRIP */
+.tab-strip {
+  height: 40px;
+  padding-left: 10px;
+  display: flex;
+  align-items: flex-end;
+  /* Use app region drag for empty space, but buttons interfere */
+  -webkit-app-region: drag; 
+}
+.tab-strip > * { -webkit-app-region: no-drag; }
+
+/* TAB ISLANDS */
+.tab-island {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px 12px 0 0;
+  padding: 0 4px;
+  margin-right: 4px;
+  position: relative;
+  transition: all 0.2s;
+}
+.tab-island::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: var(--island-color, var(--accent-primary));
+  opacity: 0.5;
+}
+
+.browser-tab {
+  height: 34px;
+  min-width: 120px;
+  max-width: 200px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.browser-tab:hover {
+  background: var(--bg-hover);
+  color: #fff;
+}
+
+.browser-tab.active {
+  background: var(--bg-panel);
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* ADDRESS BAR AREA */
+.address-area {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--bg-panel); /* Solid background for toolbar */
+  backdrop-filter: var(--glass-blur);
+  border-bottom: var(--glass-border);
+}
+
+.nav-controls {
+  display: flex;
+  gap: 8px;
+  margin-right: 16px;
+}
+
+.url-bar-container {
+  flex: 1;
+  height: 32px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.url-bar-container:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: var(--accent-glow);
+  background: rgba(0,0,0,0.5);
+}
+
+.url-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+/* BROWSER CONTENT */
+.content-area {
+  position: fixed;
+  top: 80px;
+  left: var(--sidebar-width);
+  right: 0;
+  bottom: 0;
+  background: transparent; /* Starfield shows through */
+}
+
+/* TAB SEARCH / EXTENSIONS BUTTONS */
+.window-controls-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  background: transparent;
+  z-index: 2000; /* Must be > .drag-region (500) */
+  /* Window controls are separate */
+}
+
+.extra-btn {
+  width: 40px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s;
+  -webkit-app-region: no-drag;
+}
+/* Close Button Red Hover */
+.extra-btn.close:hover {
+  background: #e81123;
+  color: #fff;
+}
+.extra-btn:hover { color: #fff; }
+
+/* MODALS (Force Dark, Discontinued) */
+.gamo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+  display: none;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.gamo-modal-content {
+  background: #181818;
+  border: 1px solid #333;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}

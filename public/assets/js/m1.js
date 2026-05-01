@@ -12,178 +12,130 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Access Code System
-  function checkAccess() {
-    const storedCode = localStorage.getItem("gamo_access_code");
+  // --- STEALTH CENSORSHIP ---
+  function applyStealthCensorship() {
+    if (localStorage.getItem("gamo_stealth") !== "true") return;
     
-    // Helper to create blocking style
-    const styleId = "access-block-style";
-    if (!document.getElementById(styleId)) {
-        const style = document.createElement("style");
-        style.id = styleId;
-        style.innerHTML = `
-            body { overflow: hidden !important; }
-            #access-overlay { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-        `;
-        document.head.appendChild(style);
-    }
-    
-    const showOverlay = (initialMsg = "") => {
-        if (document.getElementById("access-overlay")) return;
-        
-        const overlay = document.createElement("div");
-        overlay.id = "access-overlay";
-        overlay.style.cssText = `
-          position: fixed; inset: 0; background: rgba(5, 5, 5, 0.6); z-index: 2147483647;
-          display: flex; flex-direction: column; align-items: center; justify-content: center;
-          font-family: 'Inter', sans-serif; opacity: 0; transition: opacity 0.5s ease;
-        `;
-        
-        // Trigger reflow for transition
-        requestAnimationFrame(() => { overlay.style.opacity = "1"; });
+    const keywords = ['proxy', 'unblock', 'vpn', 'bypass', 'games', 'network'];
+    const censorMap = {};
+    keywords.forEach(word => {
+        const mid = Math.floor(word.length / 2);
+        censorMap[word] = word.substring(0, mid) + '*' + word.substring(mid + 1);
+    });
 
-        const container = document.createElement("div");
-        container.style.cssText = `
-          background: rgba(20, 20, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.3);
-          padding: 40px; border-radius: 20px; text-align: center; max-width: 400px;
-          width: 90%; box-shadow: 0 0 50px rgba(139, 92, 246, 0.15);
-        `;
+    const regex = new RegExp("\\b(" + keywords.join("|") + ")\\b", "gi");
 
-        container.innerHTML = `
-          <h2 style="color:#fff; margin-bottom:10px; font-weight:700; font-size: 1.5rem;">Gamo <span style="color:#8B5CF6">Access</span></h2>
-          <p style="color:#aaa; margin-bottom:24px; font-size:0.9rem;">This device must be authorized.<br>Generate a code via our Discord bot.</p>
-          <input type="text" id="access-code" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" style="
-            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
-            padding: 14px 16px; border-radius: 10px; color: #fff; width: 100%;
-            margin-bottom: 20px; outline: none; text-align: center; letter-spacing: 2px;
-            font-family: monospace; text-transform: uppercase; font-size: 1.1rem;
-            transition: border-color 0.3s;
-          ">
-          <button id="access-btn" style="
-            background: #8B5CF6; color: #fff; border: none; padding: 14px;
-            width: 100%; border-radius: 10px; font-weight: 600; cursor: pointer;
-            transition: all 0.2s; font-size: 1rem;
-          ">Verify Access</button>
-          <p id="access-message" style="color:#ef4444; margin-top:16px; font-size:0.85rem; min-height: 1.2em;">${initialMsg}</p>
-        `;
-
-        overlay.appendChild(container);
-        document.body.appendChild(overlay);
-        
-        const input = container.querySelector("input");
-        const btn = container.querySelector("button");
-        const msg = container.querySelector("#access-message");
-        
-        // Formatting
-        input.addEventListener('input', (e) => {
-            let val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-            if (val.length > 16) val = val.substring(0, 16);
-            const parts = [];
-            for (let i = 0; i < val.length; i += 4) { parts.push(val.substring(i, Math.min(i + 4, val.length))); }
-            e.target.value = parts.join('-');
-            input.style.borderColor = 'rgba(255,255,255,0.1)';
-        });
-        
-        input.addEventListener('paste', (e) => {
-            e.preventDefault();
-            const text = (e.clipboardData || window.clipboardData).getData('text');
-            const clean = text.replace(/[^a-zA-Z0-9]/g, '').substring(0, 16).toUpperCase();
-            const parts = [];
-            for (let i = 0; i < clean.length; i += 4) { parts.push(clean.substring(i, Math.min(i + 4, clean.length))); }
-            input.value = parts.join('-');
-        });
-
-        const verify = async () => {
-             const code = input.value.trim();
-             if (code.length < 5) return;
-             
-             btn.textContent = "Verifying...";
-             btn.disabled = true;
-             btn.style.opacity = "0.7";
-             msg.textContent = "";
-             
-             try {
-                const backendUrl = (self.GAMO_BACKEND || "") + "/api/verify-code";
-                const response = await fetch(backendUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ code })
+    function walkDom(node) {
+        if (node.nodeType === 3) { // Text node
+            if (regex.test(node.nodeValue)) {
+                node.nodeValue = node.nodeValue.replace(regex, (match) => {
+                    const lowerMatch = match.toLowerCase();
+                    const censored = censorMap[lowerMatch] || match;
+                    if (match[0] === match[0].toUpperCase()) return censored.charAt(0).toUpperCase() + censored.slice(1);
+                    return censored;
                 });
-                const data = await response.json();
-                
-                if (response.ok && data.success) {
-                    localStorage.setItem("gamo_trusted_device", "true");
-                    msg.style.color = "#10b981";
-                    localStorage.setItem("gamo_access_code", code);
-                    localStorage.setItem("gamo_trusted_device", "true"); // Legacy support
-                    
-                    setTimeout(() => {
-                        overlay.style.opacity = "0";
-                        setTimeout(() => {
-                            overlay.remove();
-                            const styleEl = document.getElementById(styleId);
-                            if (styleEl) styleEl.remove();
-                        }, 500);
-                    }, 500);
-                } else {
-                    msg.textContent = data.error || "Invalid Code";
-                    msg.style.color = "#ef4444";
-                    btn.textContent = "Verify Access";
-                    btn.disabled = false;
-                    btn.style.opacity = "1";
-                    input.style.borderColor = "#ef4444";
-                }
-             } catch (e) {
-                 msg.textContent = "Connection Error";
-                 btn.textContent = "Verify Access";
-                 btn.disabled = false;
-                 btn.style.opacity = "1";
-             }
-        };
-        
-        btn.onclick = verify;
-        input.onkeydown = (e) => { if (e.key === "Enter") verify(); };
-    };
-
-    // Main Logic
-    if (!storedCode) {
-        showOverlay();
-    } else {
-        // Re-verify in background
-        const backendUrl = (self.GAMO_BACKEND || "") + "/api/verify-code";
-        fetch(backendUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: storedCode })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (!data.success) {
-                // Invalid/Blacklisted
-                localStorage.removeItem("gamo_access_code");
-                localStorage.removeItem("gamo_trusted_device");
-                showOverlay("Session Expired. Please re-enter code.");
-            } else {
-                // Valid - Ensure block is removed if it persisted
-                const styleEl = document.getElementById(styleId);
-                if (styleEl) styleEl.remove();
             }
-        })
-        .catch(() => {
-            // If connection error, we assume valid CAUTION: "site double checks always"
-            // If we strictly block on network error, user cant use offline features if any.
-            // But this is a web app.
-            // I will err on side of caution: If error, show overlay? No, allow cached if network flakey.
-            // Actually, if network error, we can't verify, so we can't let them in if we are strict.
-            // But if they are *already* in (storedCode), we might let them stay until next load?
-            // "site double checks always". I'll let it slide on network error preventing lockout during blips.
-            const styleEl = document.getElementById(styleId);
-            if (styleEl) styleEl.remove();
-        });
+        } else if (node.nodeType === 1 && node.nodeName !== "SCRIPT" && node.nodeName !== "STYLE") {
+            if (node.tagName === 'INPUT' && node.placeholder) {
+                 node.placeholder = node.placeholder.replace(regex, (match) => {
+                    const lowerMatch = match.toLowerCase();
+                    const censored = censorMap[lowerMatch] || match;
+                    if (match[0] === match[0].toUpperCase()) return censored.charAt(0).toUpperCase() + censored.slice(1);
+                    return censored;
+                });
+            }
+            if (node.tagName === 'META') return;
+            for (let i = 0; i < node.childNodes.length; i++) {
+                walkDom(node.childNodes[i]);
+            }
+        }
     }
+    walkDom(document.body);
   }
-  
-  checkAccess();
+
+  // --- FIRST TIME STEALTH SETUP ---
+  function showStealthSetup(onComplete) {
+    if (localStorage.getItem("gamo_stealth_setup_done")) {
+        onComplete();
+        return;
+    }
+    
+    // Only show on root index
+    const isRoot = window.location.pathname === '/' || window.location.pathname === '/index.html' || window.location.pathname === '';
+    if (!isRoot) {
+        onComplete();
+        return;
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "stealth-setup-overlay";
+    overlay.style.cssText = `
+        position: fixed; inset: 0; background: #000; z-index: 2147483649;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: 'Inter', sans-serif; opacity: 0; transition: opacity 0.5s ease;
+        color: #fff; padding: 20px; text-align: center;
+    `;
+    
+    requestAnimationFrame(() => { overlay.style.opacity = "1"; });
+
+    overlay.innerHTML = `
+        <div style="max-width: 500px; background: #111; padding: 40px; border-radius: 20px; border: 1px solid rgba(139, 92, 246, 0.3); text-align: center; width: 100%;">
+            <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 20px; color: #8B5CF6;">Stealth First-Time Setup</h1>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 30px; line-height: 1.6;">
+                To prevent automated school filters from blocking this site, we recommend enabling <strong>Stealth Mode</strong>. This will automatically censor sensitive keywords (e.g. pr*xy, ga*es) across the entire application.
+            </p>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.1);">
+                <div style="text-align: left;">
+                    <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 4px;">Enable Stealth Mode</div>
+                    <div style="font-size: 0.85rem; color: #aaa;">Highly recommended for restricted networks.</div>
+                </div>
+                <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                    <input type="checkbox" id="stealth-toggle" checked style="opacity: 0; width: 0; height: 0;">
+                    <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #8B5CF6; transition: .4s; border-radius: 34px;">
+                        <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: transform .4s cubic-bezier(0.4, 0.0, 0.2, 1); border-radius: 50%; transform: translateX(22px);"></span>
+                    </span>
+                </label>
+            </div>
+            
+            <button id="stealth-continue-btn" style="background: #fff; color: #000; border: none; padding: 16px 32px; font-size: 1.1rem; font-weight: 700; border-radius: 100px; cursor: pointer; transition: all 0.2s; width: 100%;">Continue Setup &rarr;</button>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const toggleInput = overlay.querySelector("#stealth-toggle");
+    const toggleSlider = toggleInput.nextElementSibling.firstElementChild;
+    const toggleBg = toggleInput.nextElementSibling;
+    const contBtn = overlay.querySelector("#stealth-continue-btn");
+
+    toggleInput.addEventListener("change", (e) => {
+        if (e.target.checked) {
+            toggleBg.style.backgroundColor = "#8B5CF6";
+            toggleSlider.style.transform = "translateX(22px)";
+        } else {
+            toggleBg.style.backgroundColor = "rgba(255,255,255,0.2)";
+            toggleSlider.style.transform = "translateX(0)";
+        }
+    });
+
+    contBtn.addEventListener("mouseover", () => contBtn.style.transform = "scale(1.02)");
+    contBtn.addEventListener("mouseout", () => contBtn.style.transform = "scale(1)");
+
+    contBtn.addEventListener("click", () => {
+        localStorage.setItem("gamo_stealth_setup_done", "true");
+        localStorage.setItem("gamo_stealth", toggleInput.checked ? "true" : "false");
+        
+        applyStealthCensorship();
+
+        overlay.style.opacity = "0";
+        setTimeout(() => {
+            overlay.remove();
+            onComplete();
+        }, 500);
+    });
+  }
+
 
 
   const nav = document.querySelector(".f-nav");

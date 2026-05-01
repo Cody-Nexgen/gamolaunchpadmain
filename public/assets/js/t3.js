@@ -1,6 +1,6 @@
 // tabs.js
 window.addEventListener("load", () => {
-  navigator.serviceWorker.register("../sw.js?v=2025-04-15", { scope: "/a/" });
+  navigator.serviceWorker.register("/sw.js?v=2025-04-15", { scope: "/a/" });
   const form = document.getElementById("fv");
   const input = document.getElementById("input");
   if (form && input) {
@@ -28,7 +28,11 @@ window.addEventListener("load", () => {
   }
   function prependHttps(url) {
     if (!url.startsWith("http://") && !url.startsWith("https://")) {
-      return `https://${url}`;
+      let prefix = 'https://';
+      if (url.split('.').length === 2 && !url.startsWith('www.')) {
+          prefix += 'www.';
+      }
+      return `${prefix}${url}`;
     }
     return url;
   }

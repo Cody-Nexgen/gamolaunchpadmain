@@ -1,0 +1,127 @@
+﻿
+> gamo-browser@1.0.0 build
+> surfer build
+
+00:00:00 Dynamic config 'brand not set, defaulting to 'unofficial'
+node.exe :  WARNING Latest 
+version of Firefox (148.0) 
+does not match frozen 
+version (147.0.4). Update 
+Firefox with the command 
+|surfer update|.
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ( WA  
+  RNING Latest...surfer    
+ update|.:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+00:00:01 Applying mozconfig...
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Building config based on a dev mode
+00:00:01 Config for this `windows` build:
+00:00:01 	--with-app-name=gamo
+00:00:01 	--with-app-basename=Zen
+00:00:01 	--with-l10n-base="${topsrcdir}/browser/locales"
+00:00:01 	MOZ_APP_BASENAME=Zen
+00:00:01 	MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	--with-distribution-id=app.zen-browser
+00:00:01 	MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:00:01 	MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:00:01 	MOZ_INCLUDE_SOURCE_INFO=1
+00:00:01 	--enable-application=browser
+00:00:01 	--enable-artifact-builds
+00:00:01 	--enable-unverified-updates
+00:00:01 	--enable-jxl
+00:00:01 	--with-unsigned-addon-scopes=app,system
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_SERVICES_HEALTHREPORT=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	--without-ccache
+00:00:01 	--disable-maintenance-service
+00:00:01 	--disable-bits-download
+00:00:01 	--disable-debug
+00:00:01 	--with-branding=browser/branding/unofficial
+00:00:01 	--enable-unverified-updates
+00:00:01 	--enable-update-channel=unofficial
+00:00:01 	ZEN_FIREFOX_VERSION=148.0
+00:00:01 	MOZ_APPUPDATE_HOST=updates.gamo.app
+00:00:01 Starting build...
+00:00:01 Building for "windows"...
+ WARNING If you get any 
+dependency errors, try 
+running |surfer bootstrap|.
+00:00:13 W Clobber not needed.
+00:00:17 Using Python 3.12.10 from C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b\_virtualenvs\build\Scripts\python.exe
+00:00:17 Adding configure options from C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\mozconfig
+00:00:17   --with-app-name=gamo
+00:00:17   --with-app-basename=Zen
+00:00:17   --with-l10n-base=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/locales
+00:00:17   --with-distribution-id=app.zen-browser
+00:00:17   --enable-application=browser
+00:00:17   --enable-artifact-builds
+00:00:17   --with-ccache=sccache
+00:00:17   --enable-unverified-updates
+00:00:17   --enable-jxl
+00:00:17   --with-unsigned-addon-scopes=app,system
+00:00:17   MOZ_DATA_REPORTING=
+00:00:17   MOZ_TELEMETRY_REPORTING=
+00:00:17   --without-ccache
+00:00:17   --disable-maintenance-service
+00:00:17   --disable-bits-download
+00:00:17   --disable-debug
+00:00:17   --with-branding=browser/branding/unofficial
+00:00:17   --enable-unverified-updates
+00:00:17   --enable-update-channel=unofficial
+00:00:17   MOZ_INCLUDE_SOURCE_INFO=1
+00:00:17   MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:00:17   ZEN_FIREFOX_VERSION=148.0
+00:00:17   MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:17   MOZ_REQUIRE_SIGNING=
+00:00:17   MOZ_APPUPDATE_HOST=updates.gamo.app
+00:00:17   MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:00:17   MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:17   MOZ_APP_BASENAME=Zen
+00:00:17 checking for vcs source checkout... no
+00:00:19 checking for a shell... C:/mozilla-build/msys2/usr/bin/sh.exe
+00:00:19 checking for host system type... x86_64-pc-windows-msvc
+00:00:19 checking for target system type... x86_64-pc-windows-msvc
+00:00:20 checking whether cross compiling... no
+00:00:21 checking if configuration file confvars.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/confvars.sh
+00:00:21 checking if configuration file configure.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/branding/unofficial/configure.sh
+00:00:21 Traceback (most recent call last):
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\configure.py", line 331, in <module>
+00:00:21     sys.exit(main(sys.argv))
+00:00:21              ^^^^^^^^^^^^^^
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\configure.py", line 138, in main
+00:00:21     sandbox.run()
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\configure\__init__.py", line 520, in run
+00:00:21     self._value_for(option)
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\configure\__init__.py", line 625, in _value_for
+00:00:21     return self._value_for_option(obj)
+00:00:21            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\util.py", line 919, in method_call
+00:00:21     cache[args] = self.func(instance, *args)
+00:00:21                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:00:21   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\configure\__init__.py", line 692, in _value_for_option
+00:00:21     raise InvalidOptionError(
+00:00:21 mozbuild.configure.options.InvalidOptionError: --without-ccache is not available in this configuration
+00:00:22  Config object not found by mach.
+00:00:22 *** Fix above errors and then restart with "./mach build"

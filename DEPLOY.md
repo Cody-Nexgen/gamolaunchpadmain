@@ -9,9 +9,8 @@ Before we begin, understand how the system works:
 1.  **Frontend (The Website)**: Hosted on **GitHub Pages**. This is what users visit (e.g., `https://gamo.yourdomain.com`). It contains the HTML, CSS, games, and UI logic.
 2.  **Backend (The Engine)**: Hosted on a **Linux VPS**. This runs the Node.js server which handles:
     *   **Unblocking (UV Proxy)**: Allows users to browse blocked sites.
-    *   **Access Control**: Verifies passwords/codes.
-    *   **Discord Bot**: Manages users and generates codes.
-    *   **Database**: Stores access codes.
+    *   **Discord Bot**: Manages deployment-side automation.
+    *   **Database**: Stores app settings.
 3.  **The Link (Cloudflare Tunnel)**: A secure, encrypted tunnel that connects your VPS to a public domain (e.g., `https://api.yourdomain.com`) without exposing your server's IP address or opening dangerous ports.
 
 ---

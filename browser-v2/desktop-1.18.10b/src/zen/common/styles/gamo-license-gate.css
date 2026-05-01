@@ -1,0 +1,312 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+/* ========================================================================
+ * GAMO LICENSE GATE — Full-screen overlay that blocks browser until licensed
+ * ======================================================================== */
+
+#gamo-license-gate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f13;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  overflow: hidden;
+  font-family: "Inter", "Segoe UI", -apple-system, sans-serif;
+}
+
+#gamo-license-gate.gamo-gate-visible {
+  opacity: 1;
+}
+
+#gamo-license-gate.gamo-gate-exit {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Background particles */
+.gamo-gate-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gamo-gate-particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(circle, rgba(122, 162, 247, 0.6), transparent);
+  border-radius: 50%;
+  animation: gamo-float var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes gamo-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.5);
+    opacity: 0.8;
+  }
+}
+
+/* Card container */
+.gamo-gate-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(145deg, rgba(26, 27, 38, 0.95), rgba(15, 15, 19, 0.98));
+  border: 1px solid rgba(122, 162, 247, 0.15);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 60px rgba(122, 162, 247, 0.08),
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: gamo-card-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: translateY(30px) scale(0.95);
+}
+
+@keyframes gamo-card-in {
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo */
+.gamo-gate-logo-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.gamo-gate-logo-glow {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(122, 162, 247, 0.3), rgba(187, 154, 247, 0.1), transparent);
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: gamo-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes gamo-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.gamo-gate-logo {
+  position: relative;
+  font-size: 3.5rem;
+  font-weight: 800;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border: 2px solid rgba(122, 162, 247, 0.3);
+  border-radius: 20px;
+  letter-spacing: -2px;
+}
+
+/* Title */
+.gamo-gate-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  margin: 0 0 0.3rem 0;
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7, #7aa2f7);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gamo-shimmer 3s linear infinite;
+}
+
+@keyframes gamo-shimmer {
+  to { background-position: 200% center; }
+}
+
+.gamo-gate-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 0.3rem 0;
+}
+
+.gamo-gate-desc {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 2rem 0;
+  line-height: 1.5;
+}
+
+/* Input */
+.gamo-gate-input-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.gamo-gate-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(36, 40, 59, 0.8);
+  border: 1px solid rgba(65, 72, 104, 0.5);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.gamo-gate-input:focus {
+  border-color: rgba(122, 162, 247, 0.6);
+  box-shadow: 0 0 20px rgba(122, 162, 247, 0.15);
+}
+
+.gamo-gate-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 2px;
+}
+
+.gamo-gate-input-border {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.gamo-gate-input:focus ~ .gamo-gate-input-border {
+  width: 80%;
+}
+
+/* Shake animation for errors */
+.gamo-gate-shake {
+  animation: gamo-shake 0.6s ease;
+}
+
+@keyframes gamo-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+  20%, 40%, 60%, 80% { transform: translateX(6px); }
+}
+
+/* Button */
+.gamo-gate-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  color: #0f0f13;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.3s, opacity 0.3s;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.gamo-gate-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(122, 162, 247, 0.3);
+}
+
+.gamo-gate-button:active {
+  transform: translateY(0);
+}
+
+.gamo-gate-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gamo-gate-button-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gamo-gate-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(15, 15, 19, 0.3);
+  border-top-color: #0f0f13;
+  border-radius: 50%;
+  animation: gamo-spin 0.6s linear infinite;
+}
+
+@keyframes gamo-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Message */
+.gamo-gate-message {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+  transition: color 0.3s;
+}
+
+.gamo-gate-error {
+  color: #f7768e;
+}
+
+.gamo-gate-success {
+  color: #9ece6a;
+}
+
+/* Success state animation */
+.gamo-gate-success-state .gamo-gate-card {
+  border-color: rgba(158, 206, 106, 0.4);
+  box-shadow:
+    0 0 60px rgba(158, 206, 106, 0.15),
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.gamo-gate-success-state .gamo-gate-logo {
+  border-color: rgba(158, 206, 106, 0.5);
+}
+
+.gamo-gate-success-state .gamo-gate-logo-glow {
+  background: radial-gradient(circle, rgba(158, 206, 106, 0.3), transparent);
+}

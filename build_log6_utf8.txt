@@ -1,0 +1,180 @@
+﻿
+> gamo-browser@1.0.0 build
+> surfer build
+
+00:00:00 Dynamic config 'brand not set, defaulting to 'unofficial'
+node.exe :  WARNING Latest 
+version of Firefox (148.0) 
+does not match frozen 
+version (147.0.4). Update 
+Firefox with the command 
+|surfer update|.
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ( WA  
+  RNING Latest...surfer    
+ update|.:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+00:00:01 Applying mozconfig...
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Dynamic config 'brand not set, defaulting to 'unofficial'
+00:00:01 Dynamic config 'buildMode not set, defaulting to 'dev'
+00:00:01 Building config based on a dev mode
+00:00:01 Config for this `windows` build:
+00:00:01 	--with-app-name=gamo
+00:00:01 	--with-app-basename=Zen
+00:00:01 	--with-l10n-base="${topsrcdir}/browser/locales"
+00:00:01 	MOZ_APP_BASENAME=Zen
+00:00:01 	MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:01 	--with-distribution-id=app.zen-browser
+00:00:01 	MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:00:01 	MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:00:01 	MOZ_INCLUDE_SOURCE_INFO=1
+00:00:01 	--enable-application=browser
+00:00:01 	--enable-artifact-builds
+00:00:01 	--enable-jxl
+00:00:01 	--with-unsigned-addon-scopes=app,system
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_SERVICES_HEALTHREPORT=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_DATA_REPORTING=
+00:00:01 	MOZ_TELEMETRY_REPORTING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	MOZ_REQUIRE_SIGNING=
+00:00:01 	--disable-maintenance-service
+00:00:01 	--disable-bits-download
+00:00:01 	--disable-debug
+00:00:01 	--with-branding=browser/branding/unofficial
+00:00:01 	--enable-update-channel=unofficial
+00:00:01 	ZEN_FIREFOX_VERSION=148.0
+00:00:01 	MOZ_APPUPDATE_HOST=updates.gamo.app
+00:00:01 Starting build...
+00:00:01 Building for "windows"...
+ WARNING If you get any 
+dependency errors, try 
+running |surfer bootstrap|.
+00:00:10 W Clobber not needed.
+00:00:14 Using Python 3.12.10 from C:\Users\divij\.mozbuild\srcdirs\engine-1c1d5e3ec82b\_virtualenvs\build\Scripts\python.exe
+00:00:14 Adding configure options from C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\mozconfig
+00:00:14   --with-app-name=gamo
+00:00:14   --with-app-basename=Zen
+00:00:14   --with-l10n-base=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/locales
+00:00:14   --with-distribution-id=app.zen-browser
+00:00:14   --enable-application=browser
+00:00:14   --enable-artifact-builds
+00:00:14   --enable-jxl
+00:00:14   --with-unsigned-addon-scopes=app,system
+00:00:14   MOZ_DATA_REPORTING=
+00:00:14   MOZ_TELEMETRY_REPORTING=
+00:00:14   --disable-maintenance-service
+00:00:14   --disable-bits-download
+00:00:14   --disable-debug
+00:00:14   --with-branding=browser/branding/unofficial
+00:00:14   --enable-update-channel=unofficial
+00:00:14   MOZ_INCLUDE_SOURCE_INFO=1
+00:00:14   MOZ_APPUPDATE_HOST=updates.gamo.app
+00:00:14   MOZ_SOURCE_CHANGESET=a1c7c45c55dcbda92ad79760d897482e2a280c6d
+00:00:14   MOZ_SOURCE_REPO=https://github.com/zen-browser/desktop
+00:00:14   MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:14   MOZ_REQUIRE_SIGNING=
+00:00:14   MOZ_APP_BASENAME=Zen
+00:00:14   MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+00:00:14   ZEN_FIREFOX_VERSION=148.0
+00:00:14 checking for vcs source checkout... no
+00:00:16 checking for a shell... C:/mozilla-build/msys2/usr/bin/sh.exe
+00:00:16 checking for host system type... x86_64-pc-windows-msvc
+00:00:16 checking for target system type... x86_64-pc-windows-msvc
+00:00:16 checking whether cross compiling... no
+00:00:16 checking if configuration file confvars.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/confvars.sh
+00:00:16 checking if configuration file configure.sh exists... C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/browser/branding/unofficial/configure.sh
+00:00:17 checking for Python 3... C:/Users/divij/.mozbuild/srcdirs/engine-1c1d5e3ec82b/_virtualenvs/build/Scripts/python.exe (3.12.10)
+00:00:17 checking for MozillaBuild directory... C:\mozilla-build\
+00:00:17 checking for MozillaBuild version... 4.2
+00:00:17 checking for nodejs... C:\Users\divij\.mozbuild\node\node.EXE (22.16.0)
+00:00:17 checking for tar... C:/WINDOWS/system32/tar.exe
+00:00:17 checking for unzip... C:/mozilla-build/bin/unzip.exe
+00:00:17 checking for the Mozilla API key... no
+00:00:17 checking for the Google Location Service API key... no
+00:00:17 checking for the Google Safebrowsing API key... no
+00:00:17 checking for the Bing API key... no
+00:00:17 checking for the Adjust SDK key... no
+00:00:17 checking for the Leanplum SDK key... no
+00:00:17 checking for the Pocket API key... no
+00:00:18 checking for dxcompiler.dll... <ReadOnlyNamespace {'enabled': True, 'from_sdk': False, 'dxc_name': 'dxcompiler.dll', 'dxc_path': None}>
+00:00:18 checking for gmake... C:/Users/divij/.mozbuild/mozmake/mozmake.exe
+00:00:18 checking for gmake version... 4.4.1
+00:00:20 checking for watchman... C:/mozilla-build/bin/watchman.exe
+00:00:20 checking for watchman version... 20250223.093309.0
+00:00:20 checking for xargs... C:/mozilla-build/msys2/usr/bin/xargs.exe
+00:00:20 checking for makensisu... C:/Users/divij/.mozbuild/nsis/bin/makensis.exe
+00:00:20 checking for NSIS version... 3.07
+00:00:20 checking for 32-bit NSIS... yes
+00:00:20 checking for 7z... C:/Users/divij/scoop/shims/7z.exe
+00:00:20 checking for upx... C:/mozilla-build/bin/upx.exe
+00:00:21 Creating config.status
+00:00:25 Reticulating splines...
+00:02:20 Finished reading 2494 moz.build files in 19.89s
+00:02:20 Read 0 gyp files in parallel contributing 0.00s to total wall time
+00:02:20 Processed into 15414 build config descriptors in 34.76s
+00:02:20 FasterMake+RecursiveMake backend executed in 54.56s
+00:02:20   4150 total backend files; 4150 created; 0 updated; 0 unchanged; 0 deleted
+00:02:20 Total wall time: 115.89s; CPU time: 42.17s; Efficiency: 36%; Untracked: 6.67s
+00:02:23 W Adding make options from C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\mozconfig
+00:02:23     MOZ_DATA_REPORTING=
+00:02:23     MOZ_SERVICES_HEALTHREPORT=
+00:02:23     MOZ_TELEMETRY_REPORTING=
+00:02:23     MOZ_REQUIRE_SIGNING=
+00:02:23     MOZ_OBJDIR=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/obj-x86_64-pc-windows-msvc
+00:02:23     OBJDIR=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/obj-x86_64-pc-windows-msvc
+00:02:23     FOUND_MOZCONFIG=C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/mozconfig
+00:02:23     export FOUND_MOZCONFIG
+00:02:23 C:/Users/divij/.mozbuild/mozmake/mozmake.exe -f client.mk -j16 -s
+00:02:31 Error running mach:
+00:02:31     mach --log-no-times artifact install
+00:02:31 The error occurred in code that was called by the mach command. This is either
+00:02:31 a bug in the called code itself or in the way that mach is calling it.
+00:02:31 You can invoke ``./mach busted`` to check if this issue is already on file. If it
+00:02:31 isn't, please use ``./mach busted file artifact`` to report it. If ``./mach busted`` is
+00:02:31 misbehaving, you can also inspect the dependencies of bug 1543241.
+00:02:31 If filing a bug, please include the full output of mach, including this error
+00:02:31 message.
+00:02:31 The details of the failure are as follows:
+00:02:31 Traceback (most recent call last):
+00:02:31   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mach\mach\main.py", line 390, in _run
+00:02:31     return Registrar._run_command_handler(
+00:02:31            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:02:31   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mach\mach\registrar.py", line 124, in _run_command_handler
+00:02:31     result = fn(instance, **kwargs)
+00:02:31              ^^^^^^^^^^^^^^^^^^^^^^
+00:02:31   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\artifact_commands.py", line 197, in artifact_install
+00:02:31     artifacts = _make_artifacts(
+00:02:31                 ^^^^^^^^^^^^^^^^
+00:02:31   File "C:\Users\divij\Documents\Coding\Python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\artifact_commands.py", line 123, in _make_artifacts
+00:02:31     artifacts = Artifacts(
+00:02:31                 ^^^^^^^^^^
+00:02:31   File "c:\users\divij\documents\coding\python\gamo-launchpad\browser-v2\desktop-1.18.10b\engine\python\mozbuild\mozbuild\artifacts.py", line 1213, in __init__
+00:02:31     raise ValueError("Must provide path to exactly one of hg and git")
+00:02:31 ValueError: Must provide path to exactly one of hg and git
+00:02:31 mozmake[3]: *** [Makefile:120: recurse_artifact] Error 1
+00:02:31 mozmake[2]: *** [C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/config/recurse.mk:34: artifact] Error 2
+00:02:31 mozmake[1]: *** [C:/Users/divij/Documents/Coding/Python/gamo-launchpad/browser-v2/desktop-1.18.10b/engine/config/rules.mk:359: default] Error 2
+00:02:31 mozmake: *** [client.mk:60: build] Error 2
+00:02:31 W 0 compiler warnings present.
+00:02:32  Config object not found by mach.
+00:02:32 Configure complete!
+00:02:32 Be sure to run |mach build| to pick up any changes
+00:02:32   Parallelism determined by memory: using 16 jobs for 16 cores based on 31.7 GiB RAM and estimated job size of 1.0 GiB
+00:02:32 Single process terminated successfully
+

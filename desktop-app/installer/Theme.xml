@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Theme xmlns="http://wixtoolset.org/schemas/thmutil/2010">
+    <Window Width="600" Height="400" HexStyle="100a0000" FontId="0">Font="Segoe UI" Height="10" />
+    <Font Id="0" Height="-12" Weight="500" FontFace="Segoe UI" Class="Button" />
+    <Font Id="1" Height="-24" Weight="500" FontFace="Segoe UI" Class="Title" />
+    <Font Id="2" Height="-14" Weight="400" FontFace="Segoe UI" Class="Content" />
+    
+    <!-- NOTE: True transparent rounded corners require WPF Bootstrapper. 
+         This Standard Bootstrapper Theme allows changing images and layout but NOT the window shape (it remains rectangular).
+         To achieve the USER requirement of "rounded corners on the side", we would need to switch to a custom BA (Managed Bootstrapper Application).
+    -->
+    
+    <Page Name="install">
+        <Image X="0" Y="0" Width="600" Height="400" ImageFile="background.png" />
+        <Text X="20" Y="20" Width="400" Height="40" FontId="1" DisablePrefix="yes">Welcome to Gamo Launchpad</Text>
+        <Button Name="InstallButton" X="450" Y="350" Width="120" Height="30" TabStop="yes" FontId="0">Install</Button>
+        <Button Name="CancelButton" X="310" Y="350" Width="120" Height="30" TabStop="yes" FontId="0">Cancel</Button>
+    </Page>
+    
+    <Page Name="progress">
+        <Image X="0" Y="0" Width="600" Height="400" ImageFile="background.png" />
+        <Text X="20" Y="20" Width="400" Height="30" FontId="1" DisablePrefix="yes">Installing...</Text>
+        <Progressbar Name="OverallProgressbar" X="50" Y="200" Width="500" Height="20" />
+    </Page>
+    
+    <Page Name="success">
+        <Image X="0" Y="0" Width="600" Height="400" ImageFile="background.png" />
+        <Text X="20" Y="20" Width="400" Height="30" FontId="1" DisablePrefix="yes">Installation Complete</Text>
+        <Button Name="LaunchButton" X="450" Y="350" Width="120" Height="30" TabStop="yes" FontId="0">Launch</Button>
+        <Button Name="CloseButton" X="310" Y="350" Width="120" Height="30" TabStop="yes" FontId="0">Close</Button>
+    </Page>
+</Theme>

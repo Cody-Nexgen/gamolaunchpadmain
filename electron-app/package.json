@@ -1,0 +1,73 @@
+{
+  "name": "gamo-launchpad-desktop",
+  "version": "1.0.0",
+  "description": "Gamo Launchpad Desktop App",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "author": "Gamo Launchpad",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@nebula-services/bare-server-node": "^2.0.4",
+    "@supabase/supabase-js": "^2.91.1",
+    "bcryptjs": "^3.0.3",
+    "chalk": "^5.4.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^4.21.2",
+    "express-basic-auth": "^1.2.1",
+    "mime": "^4.1.0",
+    "node-fetch": "^3.3.2",
+    "yt-search": "^2.13.1"
+  },
+  "devDependencies": {
+    "electron": "^34.2.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.gamo.launchpad",
+    "productName": "Gamo Launchpad",
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "preload.cjs",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../public",
+        "to": "public",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../.env",
+        "to": ".env"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Gamo Launchpad"
+    }
+  }
+}

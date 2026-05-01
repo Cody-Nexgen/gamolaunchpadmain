@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamo Browser</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Theme -->
+    <link rel="stylesheet" href="/assets/css/browser-theme.css">
+    <link rel="stylesheet" href="/assets/css/wallpaper.css">
+    <link rel="stylesheet" href="/assets/css/music-player.css">
+    <style>
+        /* NTP Specific Styles */
+        .ntp-container {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: transparent; /* Let starfield show through */
+            overflow-y: auto;
+        }
+        .ntp-header { font-size: 3rem; font-weight: 800; margin-bottom: 2rem; color: #fff; }
+        .ntp-search {
+            width: 600px; max-width: 90%;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            display: flex; align-items: center; gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        .ntp-search input:focus {
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            border-color: #8B5CF6;
+        }
+        .ntp-search input::placeholder {
+            color: rgba(255, 255, 255, 1) !important;
+            opacity: 1;
+        }
+        .ntp-recents {
+            margin-top: 3rem;
+            display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+            max-width: 800px;
+        }
+        .recent-card {
+            width: 100px; height: 100px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .recent-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+        .recent-icon { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
+        .recent-title { font-size: 0.8rem; color: #fff; text-align: center; padding: 0 5px; }
+        
+        /* X Delete Button - TOP RIGHT CORNER */
+        .recent-delete {
+            position: absolute;
+            top: -8px; right: -8px;
+            width: 22px; height: 22px;
+            background: #ff3b3b;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .recent-card:hover .recent-delete { display: flex; }
+        .recent-delete:hover { background: #ff0000; transform: scale(1.1); }
+        
+        /* Drag Region overlay to not block buttons */
+        .drag-region {
+            position: fixed; top: 0; left: 0; right: 0; height: 10px; z-index: 500;
+            -webkit-app-region: drag; pointer-events: none;
+        }
+
+        /* CRITICAL: Force hide YouTube Player to prevent background leaks */
+        #yt-player-container, 
+        iframe[src*="youtube.com"] {
+            position: fixed !important;
+            left: -99999px !important;
+            top: -99999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            z-index: -9999 !important;
+            clip: rect(0,0,0,0) !important;
+        }
+        
+        /* Context Menu */
+        .custom-context-menu {
+            position: fixed;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 4px 0;
+            min-width: 150px;
+            z-index: 999999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .ctx-item {
+            padding: 8px 16px;
+            color: #ddd;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .ctx-item:hover { background: #8B5CF6; color: #fff; }
+        .ctx-sep { height: 1px; background: #333; margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <!-- Window Controls -->
+    <div class="drag-region"></div>
+    <div class="window-controls-container">
+        <!-- Tab Search & Extensions -->
+        <div class="extra-btn" title="Search Tabs"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <!-- Extensions Removed -->
+        
+        <!-- Standard Controls -->
+        <div class="extra-btn" id="titlebar-minimize"><i class="fa-solid fa-minus"></i></div>
+        <div class="extra-btn" id="titlebar-maximize"><i class="fa-regular fa-square"></i></div>
+        <div class="extra-btn close" id="titlebar-close" onclick="window.close()"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo workspace-group">
+            <div class="sidebar-icon active" title="Workspace 1"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="sidebar-icon" title="Workspace 2"><i class="fa-solid fa-cube"></i></div>
+        </div>
+        
+        <div class="sidebar-icon" title="Discord"><i class="fa-brands fa-discord"></i></div>
+        <div class="sidebar-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="sidebar-icon" title="Music Player"><i class="fa-solid fa-music"></i></div>
+        
+        <div style="flex:1;"></div>
+        
+        <div class="sidebar-icon" id="favorites-btn" title="Favorites"><i class="fa-solid fa-star"></i></div>
+        <div class="sidebar-icon" onclick="browserManager.createTab('/settings-browser.html')" title="Settings"><i class="fa-solid fa-gear"></i></div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <!-- Tab Strip -->
+        <div class="tab-strip" id="tab-strip">
+            <!-- Tabs injected by JS -->
+            <div class="sidebar-icon" id="btn-add-tab" style="width:30px;height:30px;margin-left:5px;"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        
+        <!-- Address Bar -->
+        <div class="address-area">
+            <div class="nav-controls">
+                <div class="extra-btn" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i></div>
+                <div class="extra-btn" onclick="history.forward()"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="extra-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i></div>
+                <div class="extra-btn" onclick="browserManager.navigateActiveTab('about:newtab')"><i class="fa-solid fa-house"></i></div>
+            </div>
+            
+            <div class="url-bar-container">
+                <i class="fa-solid fa-lock" style="font-size:12px; opacity:0.5; margin-right:8px;"></i>
+                <input type="text" class="url-input" id="url-input" placeholder="Search or enter web address">
+                <i class="fa-regular fa-star" style="opacity:0.5; cursor:pointer;"></i>
+            </div>
+            
+            <div style="width:20px;"></div> <!-- Spacer -->
+        </div>
+    </div>
+
+    <!-- WEB VIEW CONTAINER -->
+    <div id="web-container" class="content-area"></div>
+
+    <!-- NTP Template -->
+    <div id="ntp-template" class="ntp-container" style="display:none;">
+        <div class="ntp-header">
+            <span style="color:#fff">Gamo</span><span style="color:#8B5CF6">Browser</span>
+        </div>
+        <div class="ntp-search">
+            <i class="fa-solid fa-magnifying-glass" style="color:#888;"></i>
+            <input type="text" placeholder="Search the web..." 
+                   style="background:transparent; border:none; color:#fff; flex:1; outline:none; font-size:1.1rem;"
+                   onkeydown="if(event.key==='Enter') browserManager.navigateActiveTab(this.value)">
+        </div>
+        
+        <div class="ntp-recents" id="ntp-recents-list">
+            <!-- Default Recents -->
+            <div class="recent-card" onclick="browserManager.navigateActiveTab('youtube.com')">
+                <i class="fa-brands fa-youtube recent-icon" style="color:#f00;"></i>
+                <span class="recent-title">YouTube</span>
+            </div>
+            <div class="recent-card" onclick="browserManager.navigateActiveTab('discord.com/app')">
+                <i class="fa-brands fa-discord recent-icon" style="color:#5865f2;"></i>
+                <span class="recent-title">Discord</span>
+            </div>
+             <div class="recent-card" onclick="browserManager.navigateActiveTab('reddit.com')">
+                <i class="fa-brands fa-reddit recent-icon" style="color:#ff4500;"></i>
+                <span class="recent-title">Reddit</span>
+            </div>
+             <div class="recent-card" onclick="browserManager.navigateActiveTab('twitter.com')">
+                <i class="fa-brands fa-twitter recent-icon" style="color:#1da1f2;"></i>
+                <span class="recent-title">Twitter</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/backend.js"></script>
+    <script src="/version.js"></script>
+    <script>
+        // License Check - BLOCKING
+        // Hide body until verified
+        document.body.style.display = 'none';
+
+        (async function checkLicense() {
+            console.log("🔒 Starting License Check...");
+            const code = localStorage.getItem('gamoLicenseCode');
+            
+            if (!code) {
+                console.log("❌ No code found, redirecting.");
+                window.location.href = '/onboarding.html';
+                return;
+            }
+
+            try {
+                // Ensure backend is loaded
+                if (!self.GAMO_BACKEND) {
+                    console.error("GAMO_BACKEND not defined!");
+                    // Fail safe to onboarding if we can't verify?
+                }
+
+                console.log(`📡 Verifying code against ${self.GAMO_BACKEND}...`);
+                const res = await fetch(self.GAMO_BACKEND + '/api/verify-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+
+                if (!res.ok) {
+                    console.warn(`❌ Server rejected license (Status ${res.status})`);
+                    localStorage.removeItem('gamoLicenseCode');
+                    window.location.href = '/onboarding.html';
+                    return;
+                }
+
+                const data = await res.json();
+                if (!data.valid) {
+                    console.warn("❌ License Invalid (Blacklisted)");
+                    localStorage.removeItem('gamoLicenseCode');
+                    window.location.href = '/onboarding.html';
+                } else {
+                    console.log("✅ License Verified!");
+                    document.body.style.display = 'block'; // Show App
+                }
+            } catch (err) {
+                console.warn('⚠️ License check network error:', err);
+                
+                // FAIL-CLOSED: DONT let them in if server is down/blocked
+                alert("Cannot verify license. Server unreachable.");
+                window.location.href = '/onboarding.html';
+                
+                // document.body.style.display = 'block'; // DISABLED fail-open
+            }
+        })();
+    </script>
+    <script src="/bundle.js"></script>
+    <script src="/config.js"></script>
+    <script>
+        // Register Service Worker for UV Proxy
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(window.__uv$config.sw, {
+                scope: '/' // Register at ROOT scope so it controls index.html too
+            }).then(() => {
+                console.log('✅ Service Worker Registered (Root Scope)');
+            }).catch(err => {
+                console.error('❌ Service Worker Failed:', err);
+            });
+        }
+    </script>
+    <script>
+        // Proxy Helper
+        // Proxy Helper - UPDATED TO PREVENT LOOP
+        window.getProxyUrl = function(url) {
+            if (!url) return '';
+            
+            // Use local Service Worker to proxy via Pi's bare server
+            // The SW intercepts /a/* requests and uses the bare server at http://pi/ca/
+            return __uv$config.prefix + __uv$config.encodeUrl(url);
+        };
+    </script>
+    <script src="/js/store.js"></script>
+    <script>
+        // Wallpaper Application
+        const wallpaperMap = {
+            'starfield': null, // Uses CSS animation
+            'desktop': '#0a0a0a',
+            'purple_wave': '/assets/wallpapers/purple_wave.jpg',
+            'blue_orange': '/assets/wallpapers/blue_orange.jpg',
+            'teal_blue': '/assets/wallpapers/teal_blue.jpg',
+            'pastel': '/assets/wallpapers/pastel.jpg',
+            'sunset': '/assets/wallpapers/sunset.jpg'
+        };
+        
+        window.applyWallpaper = function(wallpaper) {
+            const body = document.body;
+            
+            // Remove existing custom wallpaper elements
+            const existing = document.getElementById('custom-wallpaper');
+            if (existing) existing.remove();
+            
+            // Clear any body background-image that might have been set
+            body.style.backgroundImage = '';
+            
+            if (wallpaper === 'starfield') {
+                // Use CSS animation (default)
+                body.classList.remove('no-starfield');
+            } else if (wallpaper === 'desktop') {
+                body.classList.add('no-starfield');
+                body.style.background = '#0a0a0a';
+            } else {
+                body.classList.add('no-starfield');
+                const img = document.createElement('div');
+                img.id = 'custom-wallpaper';
+                img.style.cssText = `
+                    position: fixed; 
+                    inset: 0; 
+                    z-index: -2;
+                    background-image: url('${wallpaperMap[wallpaper]}');
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                `;
+                body.prepend(img);
+            }
+        };
+        
+        // Listen for wallpaper changes from iframes (settings page)
+        window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'applyWallpaper' && e.data.wallpaper) {
+                window.applyWallpaper(e.data.wallpaper);
+            }
+        });
+        
+        // CRITICAL: Listen for localStorage changes from iframes (storage event fires when changed from different document)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'gamoWallpaper' && e.newValue) {
+                console.log('[Wallpaper] Storage event detected, applying:', e.newValue);
+                window.applyWallpaper(e.newValue);
+            }
+        });
+
+        // DEBUG: Watch for background leaks
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'attributes' && (mutation.attributeName === 'style' || mutation.attributeName === 'class')) {
+                    const body = document.body;
+                    if (body.style.backgroundImage && body.style.backgroundImage !== 'none' && body.style.backgroundImage !== '') {
+                        console.error('[Leak Detected] Body background-image changed to:', body.style.backgroundImage);
+                        // Trace stack
+                        console.trace();
+                        // Force fix
+                        body.style.backgroundImage = '';
+                    }
+                }
+            });
+        });
+        observer.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+        
+        // Apply saved wallpaper on load
+        const savedWallpaper = localStorage.getItem('gamoWallpaper') || 'starfield';
+        window.applyWallpaper(savedWallpaper);
+    </script>
+    <script src="/js/browser.js"></script>
+    <script src="/js/window-controls.js"></script>
+</body>
+</html>
